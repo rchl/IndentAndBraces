@@ -1,6 +1,7 @@
 import sublime
 import sublime_plugin
 
+
 def get_indentation_on_line(view, point):
     pt = view.line(point).begin()
     result = ''
@@ -14,11 +15,12 @@ def get_indentation_on_line(view, point):
 
     return result
 
+
 class IndentAndBracesCommand(sublime_plugin.TextCommand):
-    def run(self, edit, from_cursor = None, opening_brace = '{', closing_brace = '}'):
+    def run(self, edit, from_cursor=None, opening_brace='{', closing_brace='}'):
         sel = self.view.sel()
         for r in tuple(reversed(sel)):
-            if from_cursor == None:
+            if from_cursor is None:
                 # from_cursor not set, determine it intelligently
                 from_cursor = (r.begin() == self.view.line(r.begin()).end())
 
